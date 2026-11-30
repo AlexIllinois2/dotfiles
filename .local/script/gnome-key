@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+arr_contains() {
+  local arr="$1"
+  local item="$2"
+  local script=$(cat <<EOF
+import sys, json, ast
+arr = ast.literal_eval(sys.stdin.read().strip().removeprefix("@as "))
+status = 0 if "$item" in arr else 1
+sys.exit(status)
+EOF
+)
+  echo "$arr" | python3 -c "$script"
+}
+
+arr_append() {
+  local arr="$1"
+  local item="$2"
+  local script=$(cat <<EOF
+import sys, json, ast
+arr = ast.literal_eval(sys.stdin.read().strip().removeprefix("@as "))
+print(json.dumps(arr + ["$2"]))
+EOF
+)
+  echo "$arr" | python3 -c "$script"
+}
+
+add_gnome_keybinding() {
+  local id="$1"; local name="$2"; local keybinding="$3"; local command="$4"
+  
+  local id_key="/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/$1/"
+
+  local keybindings=$(gsettings get org.gnome.settings-daemon.plugins.media-keys custom-keybindings)
+  if ! arr_contains "$keybindings" "$id_key"; then
+    local new_keybindings=$(arr_append "$keybindings" "$id_key")
+    gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "$new_keybindings"
+  fi
+
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$id_key name "$name"
+
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$id_key binding "$keybinding"
+
+  gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$id_key command "$command"
+}
+
+add_gnome_keybinding "$@"
+
