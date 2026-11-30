@@ -11,5 +11,6 @@ $SCR "custom30" "volume+" "<Primary><Alt><Shift>0" "$HOME/.local/script/volume u
 $SCR "custom31" "volume-" "<Primary><Alt><Shift>9" "$HOME/.local/script/volume down"
 $SCR "custom32" "volume toggle" "<Primary><Alt><Shift>m" "$HOME/.local/script/volume toggle"
 
-$SCR "custom40" "screenshot" "<Alt>a" "flameshot gui"
+$SCR "custom40" "screenshot" "<Alt>a" 'sh -c "QT_QPA_PLATFORM=wayland flameshot gui"
+'
 
