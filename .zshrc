@@ -75,3 +75,15 @@ find $HOME/.local/shell/env -mindepth 1 | while read line; do source "$line"; do
 find $HOME/.local/shell/rc -mindepth 1 | while read line; do source "$line"; done
 unset line
 
+
+# >>> dev-sidecar env >>>
+# managed by dev-sidecar, do not edit this block manually
+export ELECTRON_MIRROR='https://npmmirror.com/mirrors/electron/'
+export ELECTRON_BUILDER_BINARIES_MIRROR='https://npmmirror.com/mirrors/electron-builder-binaries/'
+export PHANTOMJS_CDNURL='https://npmmirror.com/mirrors/phantomjs'
+export CHROMEDRIVER_CDNURL='https://npmmirror.com/mirrors/chromedriver'
+export SASS_BINARY_SITE='https://npmmirror.com/mirrors/node-sass'
+export NVM_NODEJS_ORG_MIRROR='https://npmmirror.com/mirrors/node'
+export OPERADRIVER='https://npmmirror.com/mirrors/operadriver'
+export PYTHON_MIRROR='https://npmmirror.com/mirrors/python'
+# <<< dev-sidecar env <<<
