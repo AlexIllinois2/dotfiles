@@ -1,0 +1,292 @@
+# 这是 bottom 的默认配置文件。默认情况下所有设置都被注释掉了；
+# 如果你想修改某项设置，取消对应行的注释并按需修改即可。
+
+# 这一组选项对应命令行参数。运行时显式添加的标志（如：btm -a）
+# 将会覆盖本配置文件中设置的相同选项。
+[flags]
+# 是否隐藏平均 CPU 条目。
+#hide_avg_cpu = false
+
+# 是否使用圆点标记而非盲文点阵标记。
+#dot_marker = false
+
+# 应用程序的刷新频率。
+rate = "2s"
+
+# 是否将 CPU 图例放到左侧。
+#cpu_left_legend = false
+
+# 进程的 CPU% 是基于总 CPU 占用还是仅当前使用量。
+#current_usage = false
+
+# 进程的 CPU% 是基于总 CPU 还是每核心的 CPU%（不除以 CPU 核心数）。
+#unnormalized_cpu = false
+
+# 是否默认将同名进程分组归并显示。
+group_processes = true
+
+# 是否默认让进程搜索区分大小写。
+#case_sensitive = false
+
+# 是否默认让进程搜索只匹配整个单词。
+#whole_word = false
+
+# 是否默认让进程搜索使用正则表达式。
+#regex = false
+
+# 温度单位。可选下列之一，默认为 "c"（摄氏度）：
+#temperature_type = "c"
+##temperature_type = "k"
+##temperature_type = "f"
+##temperature_type = "kelvin"
+##temperature_type = "fahrenheit"
+##temperature_type = "celsius"
+
+# 默认的时间间隔（毫秒）。
+#default_time_value = "60s"
+
+# 每次放大/缩小操作的时间跨度变化量（毫秒）。
+#time_delta = 15000
+
+# 隐藏时间刻度。
+#hide_time = false
+
+# 覆盖默认布局中的组件
+#default_widget_type = "proc"
+#default_widget_count = 1
+
+# 启动应用时展开选中的组件
+#expanded = true
+
+# 使用基础模式
+#basic = false
+
+# 使用旧版网络图例样式
+#use_old_network_legend = false
+
+# 去除表格中的空白间距
+hide_table_gap = true
+
+# 显示电池组件
+#battery = false
+
+# 禁用鼠标点击
+#disable_click = false
+
+# 进程组件中的内存值默认以具体数值（而非百分比）显示
+process_memory_as_value = true
+
+# 进程组件默认以树状模式显示。
+tree = true
+
+# 在表格组件中显示一个指示器，标明当前在列表中所处的位置。
+show_table_scroll_position = true
+
+# 进程组件中默认以完整命令形式显示进程。
+#process_command = false
+
+# 网络组件使用二进制前缀（KiB、MiB 等）显示。
+network_use_binary_prefix = true
+
+# 网络组件以字节（bytes）为单位显示。
+#network_use_bytes = false
+
+# 网络组件使用对数刻度显示。
+#network_use_log = false
+
+# 在类 Unix 系统上隐藏停止进程的高级选项。
+#disable_advanced_kill = false
+
+# 隐藏 GPU 信息
+#disable_gpu = false
+
+# 显示缓存和缓冲区内存
+#enable_cache_memory = false
+
+# 一次性存储多少时间跨度的数据。
+#retention = "10m"
+
+# 内存组件图例的放置位置。可选值："none"、"top-left"、"top"、"top-right"、"left"、"right"、"bottom-left"、"bottom"、"bottom-right"。
+#memory_legend = "top-right"
+
+# 网络组件图例的放置位置。可选值："none"、"top-left"、"top"、"top-right"、"left"、"right"、"bottom-left"、"bottom"、"bottom-right"。
+#network_legend = "top-right"
+
+
+# 进程组件配置
+#[processes]
+# 进程组件显示的列。支持以下列（GPU 相关列仅在编译时启用了 GPU 特性的情况下可用）：
+# PID, Name, CPU%, Mem%, R/s, W/s, T.Read, T.Write, User, State, Time, GMem%, GPU%
+#columns = ["PID", "Name", "CPU%", "Mem%", "R/s", "W/s", "T.Read", "T.Write", "User", "State", "GMem%", "GPU%"]
+
+
+# CPU 组件配置
+[cpu]
+# 可选 "all"（默认）或 "average"/"avg"
+default = "average"
+
+
+# 磁盘组件配置
+#[disk]
+# 进程组件显示的列。支持以下列：
+# Disk, Mount, Used, Free, Total, Used%, Free%, R/s, W/s
+#columns = ["Disk", "Mount", "Used", "Free", "Total", "Used%", "R/s", "W/s"]
+
+# 默认情况下不启用任何磁盘名称过滤器。如果你不想看到某些特定数据条目，
+# 可以开启过滤器将其筛除。下面提供了一个示例用法。
+#[disk.name_filter]
+# 是否忽略所有匹配项。默认为 true。
+#is_list_ignored = true
+
+# 用于尝试匹配的过滤器列表。
+#list = ["/dev/sda\\d+", "/dev/nvme0n1p2"]
+
+# 是否使用正则表达式。默认为 false。
+#regex = true
+
+# 是否区分大小写。默认为 false。
+#case_sensitive = false
+
+# 是否要求匹配整个单词。默认为 false。
+#whole_word = false
+
+# 默认情况下不启用任何挂载点名称过滤器。下面提供了一个示例用法。
+#[disk.mount_filter]
+# 是否忽略所有匹配项。默认为 true。
+#is_list_ignored = true
+
+# 用于尝试匹配的过滤器列表。
+#list = ["/mnt/.*", "/boot"]
+
+# 是否使用正则表达式。默认为 false。
+#regex = true
+
+# 是否区分大小写。默认为 false。
+#case_sensitive = false
+
+# 是否要求匹配整个单词。默认为 false。
+#whole_word = false
+
+
+# 温度组件配置
+#[temperature]
+# 默认情况下不启用任何温度传感器过滤器。下面提供了一个示例用法。
+#[temperature.sensor_filter]
+# 是否忽略所有匹配项。默认为 true。
+#is_list_ignored = true
+
+# 用于尝试匹配的过滤器列表。
+#list = ["cpu", "wifi"]
+
+# 是否使用正则表达式。默认为 false。
+#regex = false
+
+# 是否区分大小写。默认为 false。
+#case_sensitive = false
+
+# 是否要求匹配整个单词。默认为 false。
+#whole_word = false
+
+
+# 网络组件配置
+#[network]
+# 默认情况下不启用任何网络接口过滤器。下面提供了一个示例用法。
+#[network.interface_filter]
+# 是否忽略所有匹配项。默认为 true。
+#is_list_ignored = true
+
+# 用于尝试匹配的过滤器列表。
+#list = ["virbr0.*"]
+
+# 是否使用正则表达式。默认为 false。
+#regex = true
+
+# 是否区分大小写。默认为 false。
+#case_sensitive = false
+
+# 是否要求匹配整个单词。默认为 false。
+#whole_word = false
+
+
+# 以下是所有支持自定义主题的组件。请注意，颜色支持与否
+# 取决于终端本身的支持情况。
+#[styles] # 如果想使用自定义样式，请取消本行注释
+# 内置主题。有效值为：
+# - "default"
+# - "default-light"
+# - "gruvbox"
+# - "gruvbox-light"
+# - "nord"
+# - "nord-light"。
+#
+# 如果设置了自定义调色板，本项的优先级最低；
+# 如果通过命令行标志指定了内置主题，本项也会被覆盖。
+#theme = "default"
+
+#[styles.cpu]
+#all_entry_color = "green"
+#avg_entry_color = "red"
+#cpu_core_colors = ["light magenta", "light yellow", "light cyan", "light green", "light blue", "cyan", "green", "blue"]
+
+#[styles.memory]
+#ram_color = "light magenta"
+#cache_color = "light red"
+#swap_color = "light yellow"
+#arc_color = "light cyan"
+#gpu_colors = ["light blue", "light red", "cyan", "green", "blue", "red"]
+
+#[styles.network]
+#rx_color = "light magenta"
+#tx_color = "light yellow"
+#rx_total_color = "light cyan"
+#tx_total_color = "light green"
+
+#[styles.battery]
+#high_battery_color = "green"
+#medium_battery_color = "yellow"
+#low_battery_color = "red"
+
+#[styles.tables]
+#headers = {color = "light blue", bold = true}
+
+#[styles.graphs]
+#graph_color = "gray"
+#legend_text = {color = "gray"}
+
+#[styles.widgets]
+#border_color = "gray"
+#selected_border_color = "light blue"
+#widget_title = {color = "gray"}
+#text = {color = "gray"}
+#selected_text = {color = "black", bg_color = "light blue"}
+#disabled_text = {color = "dark gray"}
+
+# 布局 - 布局遵循如下模式：
+# [[row]] 表示应用界面中的一行。
+# [[row.child]] 表示一个组件或一列。
+# [[row.child.child]] 表示一个组件。
+#
+# 所有组件的 type 值必须设置为 ["cpu", "mem", "proc", "net", "temp", "disk", "empty"] 之一。
+# 所有布局元素都有一个 ratio（比例）值 - 如果未设置，则默认为 1。
+# 默认的组件布局：
+[[row]]
+  ratio=25
+  [[row.child]]
+    type="cpu"
+    ratio=2
+  [[row.child]]
+    type="temp"
+    ratio=1
+  [[row.child]]
+    type="disk"
+    ratio=1
+    #[[row.child.child]]
+[[row]]
+    ratio=70
+    [[row.child]]
+      type="mem"
+      ratio=1
+    [[row.child]]
+      type="proc"
+      default=true
+      ratio=1
